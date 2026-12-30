@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "resort-booking",
+  "main": "server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "frontend/dist",
+    "binding": "INTERFACE",
+    // The password is checked before any page is given out.
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DATABASE",
+      "database_name": "resort-booking",
+      "database_id": "DATABASE_ID"
+    }
+  ]
+}

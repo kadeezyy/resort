@@ -5,3 +5,4 @@
 .env
 bookings.sql
 wal-copy
+backup.sql

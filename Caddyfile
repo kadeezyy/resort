@@ -1,6 +1,0 @@
-{$SITE_ADDRESS} {
-	basic_auth {
-		{$LOGIN} {$PASSWORD_HASH}
-	}
-	reverse_proxy application:8000
-}

@@ -118,7 +118,7 @@ async function send(method: string, url: string, body?: object): Promise<Respons
 }
 
 async function readErrorMessage(response: Response): Promise<string> {
-  const error = await response.json().catch(() => undefined);
+  const error = (await response.json().catch(() => undefined)) as { detail?: unknown } | undefined;
   // Field validation errors come as a technical list, business errors as a ready message.
   return typeof error?.detail === "string" ? error.detail : TEXTS.requestFailed;
 }

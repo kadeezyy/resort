@@ -1,7 +1,10 @@
 node_modules/
 dist/
+.wrangler/
+.dev.vars
 __pycache__/
 .idea/
 .env
 /bookings.sql
 /wal-copy/
+/backup.sql
