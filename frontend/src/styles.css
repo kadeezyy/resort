@@ -1,0 +1,1323 @@
+:root {
+  color-scheme: dark;
+
+  --ink: #faf9f5;
+  --ink-on-bright: #1f1e1d;
+  --muted: #b8b5a9;
+  --line: #3e3d39;
+  --strong-line: #55534c;
+  --control-line: #7f7c73;
+  --paper: #262624;
+  --shade: #1f1e1d;
+  --group: #393835;
+  --weekend: #2e2d2a;
+  --current-day: #453329;
+  --header: #171615;
+  --header-hover: #30302e;
+  --accent: #d97757;
+  --action: #b85636;
+  --action-hover: #a14a2d;
+  --occupied: #8c4730;
+  --occupied-hover: #a05339;
+  --leaving: #ff9a47;
+  --leaving-hover: #ffb274;
+  --selected: #f3dcb8;
+  --selected-fill: #54422f;
+  --paid: #4c7547;
+  --paid-ink: #9ccb92;
+  --partly-paid: #e9c765;
+  --debt: #ff9683;
+  --warning: #a8321f;
+  --lawn: #30302e;
+  --wall: #8a877d;
+  --walkway: #45443f;
+  --walkway-edge: #5b5951;
+  --blocked: repeating-linear-gradient(45deg, #3a3936 0 7px, #4a4843 7px 14px);
+  --block-mark: #c43d28;
+  --note-mark: #e9c765;
+  --shadow: rgb(0 0 0 / 55%);
+  --whatsapp: #1f7a4d;
+  --whatsapp-hover: #17613c;
+  --radius: 5px;
+  --header-height: 60px;
+
+  font-family: "Golos Text Variable", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 0 32px;
+  min-height: var(--header-height);
+  padding: 0 24px;
+  color: #fff;
+  background: var(--header);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+header nav {
+  display: flex;
+  align-self: stretch;
+  gap: 4px;
+}
+
+header nav button {
+  padding: 0 16px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+header nav button:hover {
+  color: #fff;
+  background: var(--header-hover);
+}
+
+header nav button[aria-current="page"] {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+header > button {
+  margin-left: auto;
+  font-weight: 600;
+  border-color: transparent;
+}
+
+header button:focus-visible {
+  outline-color: var(--selected);
+}
+
+main {
+  display: grid;
+  min-height: calc(100dvh - var(--header-height));
+}
+
+aside {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  min-width: 0;
+  padding: 24px;
+}
+
+/* Controls */
+
+input,
+select,
+button {
+  min-height: 42px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--group);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+button.primary {
+  font-weight: 600;
+  color: #fff;
+  background: var(--action);
+  border-color: var(--action);
+}
+
+button.primary:hover {
+  background: var(--action-hover);
+}
+
+button:disabled,
+button.primary:disabled {
+  color: var(--muted);
+  background: var(--shade);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.booking-form {
+  display: grid;
+  gap: 16px;
+}
+
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fields label {
+  flex: 1 1 100px;
+}
+
+.fields .wide {
+  flex-basis: 165px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hint {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.whatsapp {
+  display: grid;
+  gap: 6px;
+}
+
+.whatsapp a {
+  display: grid;
+  place-content: center;
+  min-height: 42px;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  background: var(--whatsapp);
+  border-radius: var(--radius);
+}
+
+.whatsapp a:hover {
+  background: var(--whatsapp-hover);
+}
+
+.payment {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.payment strong {
+  font-size: 17px;
+}
+
+.warning {
+  padding: 10px 12px;
+  color: #fff;
+  background: var(--warning);
+  border-radius: var(--radius);
+}
+
+.error-message {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 12px 24px;
+  border-radius: 0;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.legend span,
+.legend span:hover {
+  color: var(--ink);
+  background: none;
+  border: none;
+}
+
+.legend span::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 2px solid transparent;
+  border-radius: 3px;
+}
+
+.legend .free::before {
+  border-color: var(--control-line);
+}
+
+.legend .occupied::before {
+  background: var(--occupied);
+}
+
+.legend .leaving::before {
+  background: var(--leaving);
+}
+
+.legend .chosen::before {
+  background: var(--selected-fill);
+  border-color: var(--selected);
+}
+
+.legend .paid::before {
+  background: var(--paid);
+}
+
+.legend .partly-paid::before {
+  background: var(--partly-paid);
+}
+
+.legend .unpaid::before {
+  border-color: var(--debt);
+}
+
+.legend .price-not-set::before {
+  border-color: var(--control-line);
+  border-style: dashed;
+}
+
+.legend .blocked::before {
+  background: var(--blocked);
+}
+
+dialog {
+  width: 560px;
+  padding: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--strong-line);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+dialog::backdrop {
+  background: var(--shadow);
+}
+
+dialog h2 {
+  margin-bottom: 16px;
+}
+
+dialog form {
+  display: grid;
+  gap: 16px;
+}
+
+dialog .house-note {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  padding-bottom: 20px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.block-reasons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.block-reasons button {
+  padding: 0 8px;
+  font-size: 14px;
+}
+
+.block-reasons button[aria-pressed="true"] {
+  font-weight: 600;
+  background: var(--selected-fill);
+  border-color: var(--selected);
+}
+
+.blocked-houses {
+  padding: 0;
+  margin: 0 0 20px;
+  list-style: none;
+}
+
+.blocked-houses li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--line);
+}
+
+.blocked-houses strong {
+  font-size: 18px;
+}
+
+/* Occupancy chart */
+
+.chart-view {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  background: var(--shade);
+}
+
+.chart-view aside {
+  background: var(--paper);
+  border-left: 1px solid var(--line);
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 24px;
+  padding: 20px 24px;
+}
+
+.chart-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+  margin-bottom: 12px;
+  background: var(--paper);
+  border: 1px solid var(--strong-line);
+  border-radius: var(--radius);
+}
+
+.chart {
+  user-select: none;
+  min-width: 820px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  height: 46px;
+  border-top: 1px solid var(--line);
+}
+
+.chart-head {
+  height: 52px;
+  border-top: none;
+}
+
+.chart-house {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  background: var(--paper);
+  border-right: 1px solid var(--strong-line);
+}
+
+.chart-house strong {
+  font-size: 17px;
+}
+
+.chart-house span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.chart-group {
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--group);
+  border-top: 1px solid var(--strong-line);
+}
+
+.chart-group span {
+  position: sticky;
+  left: 12px;
+}
+
+.chart-days {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  overflow: hidden;
+}
+
+.chart-day {
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.chart-day.weekend {
+  background: var(--weekend);
+}
+
+.chart-day.current {
+  background: var(--current-day);
+}
+
+/* The left half of the day is under the bar of the leaving guest. */
+.chart-day[data-leaving="true"] {
+  background-image: linear-gradient(90deg, transparent 50%, var(--leaving) 50%);
+}
+
+.chart-row.blocked .chart-days {
+  background: var(--blocked);
+}
+
+.chart-row.blocked .chart-day {
+  background: none;
+}
+
+.chart-row[data-drop-target="true"] .chart-house,
+.chart-row[data-drop-target="true"] .chart-day {
+  background: var(--selected-fill);
+}
+
+button.chart-day:hover,
+.chart-row.blocked .chart-day:hover {
+  background: var(--selected-fill);
+}
+
+.chart-head .chart-day {
+  display: grid;
+  align-content: center;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.chart-head .chart-day.current {
+  color: #fff;
+  background: var(--action);
+}
+
+.chart-head strong {
+  font-size: 16px;
+}
+
+.chart-head span {
+  font-size: 13px;
+}
+
+.bar {
+  position: absolute;
+  inset-block: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 0;
+  padding: 0 8px;
+  overflow: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.bar strong {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.bar.paid {
+  color: #fff;
+  background-color: var(--paid);
+}
+
+.bar.partly-paid {
+  color: var(--ink-on-bright);
+  background-color: var(--partly-paid);
+}
+
+.bar.unpaid {
+  color: var(--debt);
+  background-color: var(--paper);
+  border-color: var(--debt);
+}
+
+.bar.price-not-set {
+  background-color: var(--paper);
+  border: 2px dashed var(--control-line);
+}
+
+.bar[aria-pressed="true"] {
+  z-index: 1;
+  outline: 3px solid var(--ink);
+  outline-offset: -1px;
+}
+
+.bar.new-booking {
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--action);
+  border-radius: var(--radius);
+  pointer-events: none;
+}
+
+.today-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px 32px;
+}
+
+.today-summary h2 {
+  margin-bottom: 8px;
+}
+
+.today-summary button {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.today-summary button:hover span:first-of-type {
+  text-decoration: underline;
+}
+
+/* Resort plan */
+
+.plan-view {
+  grid-template-columns: minmax(0, 1fr) minmax(680px, 1fr);
+}
+
+.ground {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 20px 24px;
+  background: var(--lawn);
+}
+
+.ground-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+
+.plan {
+  position: relative;
+  user-select: none;
+  aspect-ratio: 675 / 950;
+  /* The plan follows the window height, but its rooms stay large and it scrolls in a low window. */
+  width: min(100%, 680px, max(555px, (100dvh - 120px) * 675 / 950));
+  margin: 0 auto;
+}
+
+.plan svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.plan path,
+.plan rect {
+  fill: none;
+}
+
+.plan .floor {
+  fill: var(--paper);
+}
+
+.plan .unnamed-room {
+  fill: var(--group);
+}
+
+.inner-wall {
+  stroke: var(--wall);
+  stroke-width: 2.5;
+}
+
+.outer-wall {
+  stroke: var(--wall);
+  stroke-width: 7;
+}
+
+.doorway {
+  stroke: var(--paper);
+  stroke-width: 9;
+}
+
+.walkway {
+  stroke: var(--walkway);
+  stroke-width: 13;
+}
+
+.walkway-edge {
+  stroke: var(--walkway-edge);
+  stroke-width: 16;
+}
+
+.walkway.main-walkway {
+  stroke-width: 24;
+}
+
+.walkway-edge.main-walkway {
+  stroke-width: 27;
+}
+
+.plan text {
+  font-size: 22px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+
+.plan .building {
+  text-anchor: start;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.plan .toilet {
+  font-size: 16px;
+}
+
+.room {
+  position: absolute;
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: center;
+  min-height: 0;
+  padding: 2px;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  background-clip: content-box;
+  border: none;
+  border-radius: 0;
+  container-type: size;
+}
+
+.room strong {
+  font-size: 26px;
+}
+
+.room .price {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.room .detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.room .marks {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.room .marks span {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--paper);
+  border-radius: 50%;
+}
+
+.room .marks .block {
+  background: var(--block-mark);
+}
+
+.room .marks .note {
+  background: var(--note-mark);
+}
+
+.issues-tooltip {
+  position: fixed;
+  z-index: 4;
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+
+.issues-tooltip p {
+  justify-self: start;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.issues-tooltip .block {
+  color: #fff;
+  background: var(--block-mark);
+}
+
+.issues-tooltip .note {
+  color: var(--ink-on-bright);
+  background: var(--note-mark);
+}
+
+.room.blocked {
+  background-image: var(--blocked);
+}
+
+.room.free {
+  background-color: var(--paper);
+}
+
+.room.free:hover {
+  background-color: var(--selected-fill);
+}
+
+.room.occupied {
+  color: #fff;
+  background-color: var(--occupied);
+}
+
+.room.occupied:hover {
+  background-color: var(--occupied-hover);
+}
+
+.room.leaving {
+  color: var(--ink-on-bright);
+  background-color: var(--leaving);
+}
+
+.room.leaving:hover {
+  background-color: var(--leaving-hover);
+}
+
+.room[aria-pressed="true"] {
+  z-index: 1;
+  outline: 5px solid var(--selected);
+  outline-offset: -2px;
+}
+
+.room[data-drop-target="true"] {
+  z-index: 1;
+  color: var(--ink);
+  background: var(--selected-fill) content-box;
+  outline: 4px dashed var(--accent);
+  outline-offset: -4px;
+}
+
+@container (max-height: 80px) {
+  .room strong {
+    font-size: 20px;
+  }
+
+  .room .price,
+  .room .detail {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+/* One house: calendar, booking and all bookings */
+
+.plan-view aside {
+  gap: 24px;
+  padding: 24px 32px;
+}
+
+.plan-view h1 {
+  font-size: 32px;
+}
+
+.calendar-and-booking {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 32px;
+}
+
+.calendar {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.month strong {
+  font-size: 17px;
+}
+
+.month button {
+  width: 42px;
+  padding: 0;
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+}
+
+.weekday {
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.day {
+  width: 100%;
+  min-height: 0;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+
+.day[aria-current="date"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.day.occupied {
+  color: #fff;
+  background: var(--occupied);
+}
+
+.day.occupied:hover {
+  background: var(--occupied-hover);
+}
+
+.day.free[aria-pressed="true"] {
+  background: var(--selected-fill);
+}
+
+.day[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--selected);
+}
+
+.day.leaving {
+  color: var(--ink-on-bright);
+  background: var(--leaving);
+}
+
+.day.leaving:hover {
+  background: var(--leaving-hover);
+}
+
+.day.leaving[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 3px var(--ink-on-bright);
+}
+
+.booking-list ul {
+  padding: 0;
+  list-style: none;
+}
+
+.booking {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 215px;
+  align-items: start;
+  gap: 4px 16px;
+  width: 100%;
+  padding: 10px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.booking strong {
+  font-weight: 600;
+}
+
+.booking small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.booking-list details {
+  margin-top: 12px;
+}
+
+summary {
+  padding: 8px 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* All guests */
+
+.guests-view {
+  grid-template-columns: minmax(0, 1fr) 470px;
+}
+
+.guests-view aside {
+  background: var(--lawn);
+}
+
+.guests-view aside:has(.booking-form) {
+  background: var(--shade);
+}
+
+.day-plan {
+  display: grid;
+  gap: 12px;
+}
+
+.day-plan .hint {
+  text-align: center;
+  color: var(--ink);
+}
+
+.day-plan .plan {
+  width: 100%;
+}
+
+.guests {
+  min-width: 0;
+  padding: 24px;
+}
+
+.guests-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 20px;
+  margin-bottom: 14px;
+}
+
+.guests-title strong {
+  color: var(--debt);
+}
+
+.guests-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.guests-tools input {
+  flex: 1 1 260px;
+  width: auto;
+}
+
+.switch {
+  display: flex;
+}
+
+.switch button {
+  margin-left: -1px;
+  border-radius: 0;
+}
+
+.switch button:first-child {
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.switch button:last-child {
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.switch button[aria-pressed="true"] {
+  font-weight: 600;
+  background: var(--selected-fill);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  padding: 8px 12px 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--muted);
+  border-bottom: 1px solid var(--control-line);
+}
+
+.group th {
+  padding-top: 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+td {
+  padding: 0 12px 0 0;
+  border-bottom: 1px solid var(--line);
+}
+
+th.amount,
+td.amount {
+  padding-right: 0;
+  padding-left: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+tbody tr:not(.group) {
+  cursor: pointer;
+}
+
+tbody tr:not(.group):hover {
+  background: var(--group);
+}
+
+tr.opened,
+tbody tr.opened:hover {
+  background: var(--selected-fill);
+}
+
+.guest button {
+  min-height: 38px;
+  padding: 0;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: none;
+  border: none;
+}
+
+td.house {
+  font-weight: 600;
+}
+
+td.phone,
+td.dates {
+  white-space: nowrap;
+}
+
+.remaining {
+  color: var(--muted);
+}
+
+.remaining.paid {
+  color: var(--paid-ink);
+}
+
+.remaining.partly-paid,
+.remaining.unpaid {
+  font-weight: 700;
+  color: var(--debt);
+}
+
+/* Prices */
+
+.prices-view {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.house-list {
+  display: grid;
+  align-content: start;
+  padding: 12px 0;
+  background: var(--shade);
+  border-right: 1px solid var(--line);
+}
+
+.house-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 50px;
+  padding: 0 24px;
+  background: none;
+  border: none;
+  border-radius: 0;
+}
+
+.house-list button:hover {
+  background: var(--group);
+}
+
+.house-list button[aria-pressed="true"] {
+  background: var(--selected-fill);
+}
+
+.house-list strong {
+  font-size: 18px;
+}
+
+.house-prices {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+  max-width: 1120px;
+  padding: 24px 32px;
+}
+
+.house-prices h1 {
+  font-size: 32px;
+}
+
+.house-terms {
+  display: grid;
+  grid-template-columns: 220px 100px auto;
+  align-items: end;
+  justify-content: start;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.price-period-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(320px, 9fr);
+  gap: 40px;
+  margin-top: 16px;
+}
+
+.price-calendar .day {
+  display: grid;
+  align-content: center;
+  height: 56px;
+  line-height: 1.25;
+}
+
+.price-calendar small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.day.special {
+  background: var(--group);
+}
+
+.day.special small {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.price-calendar .day[aria-pressed="true"] {
+  background: var(--selected-fill);
+}
+
+.legend .special::before {
+  background: var(--group);
+  border-color: var(--control-line);
+}
+
+.price-period-details {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+}
+
+.price-period-list h3 {
+  margin-bottom: 8px;
+}
+
+.price-period-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 8px;
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.price-period-list button[aria-pressed="true"] {
+  background: var(--selected-fill);
+}
+
+@media (max-width: 1240px) {
+  .phone,
+  thead th:nth-child(2) {
+    display: none;
+  }
+
+  .booking {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

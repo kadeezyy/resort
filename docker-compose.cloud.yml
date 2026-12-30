@@ -1,0 +1,24 @@
+# Added to docker-compose.yml on a server: the page opens over HTTPS and asks for a login.
+services:
+  application:
+    # The page is reachable only through the entrance, which checks the password.
+    ports: !reset []
+
+  entrance:
+    image: caddy:2-alpine
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?}
+      LOGIN: ${LOGIN:?}
+      PASSWORD_HASH: ${PASSWORD_HASH:?}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on:
+      - application
+    restart: unless-stopped
+
+volumes:
+  certificates:

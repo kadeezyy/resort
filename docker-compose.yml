@@ -1,0 +1,31 @@
+name: resort-booking
+
+services:
+  application:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://resort:resort@database/resort
+    ports:
+      # Guest contacts are served without a login, so the page is reachable from this computer only.
+      - "127.0.0.1:8080:8000"
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: resort
+      POSTGRES_PASSWORD: resort
+      POSTGRES_DB: resort
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "resort"]
+      interval: 2s
+      retries: 30
+    volumes:
+      - bookings:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  bookings:
